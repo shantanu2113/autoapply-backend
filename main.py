@@ -1,13 +1,17 @@
 from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from groq import Groq
+from dotenv import load_dotenv
+import os
+load_dotenv()
 import pdfplumber
 import json
 import io
 import re
+import os
 
 # ── Config ────────────────────────────────────────────────────────────────────
-GROQ_API_KEY = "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"   # ← replace this
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")   # ← replace this
 
 client = Groq(api_key=GROQ_API_KEY)
 
